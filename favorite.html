@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favorite</title>
+    <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Siemreap&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Link Booststrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+  <!-- icon link -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <!-- logo icon -->
+  <link rel="icon" type="image/icon" href="./images/logo/SDlogo.png">
+</head>
+<body style="background-color: #7cd1ff;">
+    <!-- ===== Start Menu ===== -->
+  <nav class="navbar navbar-expand-lg navbar-light fixed-top" style="background-color: #7cd1ff;">
+    <div class="container-fluid">
+      <!-- Logo + Brand -->
+
+      <a class="navbar-brand d-flex align-items-center " href="index.html">
+        <img src="images/logo/SDlog1.png" alt="Studee Coding Logo" height="90" class="rounded-circle">
+        <span
+          style="font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif; font-weight: bold; color: black; font-size: 25px;">
+          Studee Coding</span>
+      </a>
+
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
+        aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNavDropdown">
+        <ul class="navbar-nav ps-5 pt-2" style="font-size: 18px; text-transform: uppercase; font-weight: bold;">
+          <li class="nav-item px-3">
+            <a class="nav-link active" aria-current="page" href="./index.html">Home</a>
+          </li>
+          <li class="nav-item px-3">
+            <a class="nav-link" href="./books.html">Books</a>
+          </li>
+          <li class="nav-item px-3">
+            <a class="nav-link" href="./youtube.html">YouTube</a>
+          </li>
+          <li class="nav-item px-3">
+            <a class="nav-link" href="./roadmap.html">Roadmap</a>
+          </li>
+          <li class="nav-item px-3">
+            <a class="nav-link" href="./favorite.html">Favorite</a>
+          </li>
+          <li class="nav-item px-3">
+            <a class="nav-link" href="./about.html">About</a>
+          </li>
+
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <!-- ===== End Menu ===== -->
+
+
+  <div class="container py-5" style="margin-top: 50px;">
+  <h2 class="text-center mb-5"><i class="fa-solid fa-bookmark" style="font-size: 40px;"></i> My Favorite Books</h2>
+  <div class="row g-4" id="favoriteList"></div>
+</div>
+
+  
+<!-- bootstrao link js -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+let favoriteList = document.getElementById("favoriteList");
+
+if (favorites.length === 0) {
+  favoriteList.innerHTML = "<p class='text-center'>No favorite books yet!</p>";
+}
+
+favorites.forEach((book, index) => {
+  favoriteList.innerHTML += `
+    <div class="col-md-4">
+      <div class="card h-100 text-center p-3">
+        <img src="${book.image}" class="card-img-top mb-3">
+        <h4>${book.title}</h4>
+        <p>${book.description}</p>
+        <a href="${book.link}" target="_blank" class="btn btn-primary mb-2">Read</a>
+        <button class="btn btn-danger" onclick="removeFavorite(${index})">
+          Remove
+        </button>
+      </div>
+    </div>
+  `;
+});
+
+function removeFavorite(index) {
+  favorites.splice(index, 1);
+  localStorage.setItem("favorites", JSON.stringify(favorites));
+  location.reload();
+}
+  </script>
+    
+</body>
+</html>

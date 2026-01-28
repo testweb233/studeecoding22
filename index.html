@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studee Coding</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Siemreap&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Link Booststrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+  <!-- icon link -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <!-- logo icon -->
+  <link rel="icon" type="image/icon" href="./images/logo/SDlogo.png">
+</head>
+
+<body style="background-color: #7cd1ff;">
+
+  <!-- ===== Start Menu ===== -->
+  <nav class="navbar navbar-expand-lg navbar-light fixed-top" style="background-color: #7cd1ff;">
+    <div class="container-fluid">
+      <!-- Logo + Brand -->
+
+      <a class="navbar-brand d-flex align-items-center " href="index.html">
+        <img src="images/logo/SDlog1.png" alt="Studee Coding Logo" height="90" class="rounded-circle">
+        <span
+          style="font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif; font-weight: bold; color: black; font-size: 25px;">
+          Studee Coding</span>
+      </a>
+
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
+        aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNavDropdown">
+        <ul class="navbar-nav ps-5 pt-2" style="font-size: 18px; text-transform: uppercase; font-weight: bold;">
+          <li class="nav-item px-3">
+            <a class="nav-link active" aria-current="page" href="./index.html">Home</a>
+          </li>
+          <li class="nav-item px-3">
+            <a class="nav-link" href="./books.html">Books</a>
+          </li>
+          <li class="nav-item px-3">
+            <a class="nav-link" href="./youtube.html">YouTube</a>
+          </li>
+          <li class="nav-item px-3">
+            <a class="nav-link" href="./roadmap.html">Roadmap</a>
+          </li>
+          <li class="nav-item px-3">
+            <a class="nav-link" href="./favorite.html">Favorite</a>
+          </li>
+          <li class="nav-item px-3">
+            <a class="nav-link" href="./about.html">About</a>
+          </li>
+
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <!-- ===== End Menu ===== -->
+
+  <!-- ===== LOGIN / SIGN UP OVERLAY ===== -->
+  <div class="overlay" id="overlay">
+    <div class="form-container">
+      <h2>Welcome!</h2>
+      <button id="loginBtn" class="btn btn-primary mb-2">Log In</button>
+      <button id="signupBtn" class="btn btn-success mb-2">Sign Up</button>
+      <button id="continueBtn" class="btn btn-secondary">Continue as Guest</button>
+    </div>
+  </div>
+
+  <!-- LOGIN FORM -->
+  <div class="form-popup" id="loginForm">
+    <form class="form-container-inner" id="loginFormElement">
+      <h3>Log In</h3>
+      <label for="loginEmail"><b>Email</b></label>
+      <input type="email" id="loginEmail" placeholder="Enter Email" required>
+      <label for="loginPassword"><b>Password</b></label>
+      <input type="password" id="loginPassword" placeholder="Enter Password" required>
+      <button type="submit" class="btn btn-primary">Log In</button>
+      <button type="button" class="btn btn-secondary" id="loginCancel">Cancel</button>
+    </form>
+  </div>
+
+  <!-- SIGN UP FORM -->
+  <div class="form-popup" id="signupForm">
+    <form class="form-container-inner" id="signupFormElement">
+      <h3>Sign Up</h3>
+      <label for="signupName"><b>Name</b></label>
+      <input type="text" id="signupName" placeholder="Enter Name" required>
+      <label for="signupEmail"><b>Email</b></label>
+      <input type="email" id="signupEmail" placeholder="Enter Email" required>
+      <label for="signupPassword"><b>Password</b></label>
+      <input type="password" id="signupPassword" placeholder="Enter Password" required>
+      <button type="submit" class="btn btn-success">Sign Up</button>
+      <button type="button" class="btn btn-secondary" id="signupCancel">Cancel</button>
+    </form>
+  </div>
+
+
+  <!-- header -->
+  <header class="d-flex align-items-center pt-3 mt-5">
+    <div class="container-fluid">
+      <div class="row align-items-center">
+        <div class="col-md-5 mt-5">
+          <h1 class="header-title ms-3">Learn Code Create</h1>
+          <p class="header-p ms-3">Studee Coding helps you understand programming in a simple and practical way.
+            No confusion, no stress just clear lessons, examples, and practice to help you learn faster.
+            We provide an easy learning flow for coding languages by organizing lessons step by step. This approach
+            is specially designed to help beginners learn with confidence.
+          </p>
+          <div class="d-flex grap-3 ms-3 mb-3">
+            <a href="roadmap.html" class="btn btn-warning me-3">Start Learning</a>
+            <a href="books.html" class="btn btn-secondary">View Books</a>
+          </div>
+        </div>
+        <div class="col-md-7">
+          <img src="images/logo/hero4.png" class="header-img img-fluid mt-5" alt="Header Image">
+        </div>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- ================= ABOUT SECTION ================= -->
+<section class="section-padding">
+  <div class="about-title container text-center mt-5 mb-5">
+    <h1 class="mb-4">About Studee Coding</h1>
+    <p class="about-p col-lg-8 mx-auto">
+      Studee Coding is an educational website designed for beginners
+      who want to learn web development easily. We provide useful
+      learning resources, tutorials, and clear roadmaps to guide
+      students step by step.
+    </p>
+  </div>
+</section>
+<!-- ================= LEARNING RESOURCES ================= -->
+<section class="section-rs section-padding">
+  <div class="section-rs-in container">
+    <h1 class="text-center mb-5">Learning Resources</h1>
+    <div class="row g-4 ">
+
+      <div class="col-md-4">
+        <div class="card h-100 text-center p-3 bg-light">
+          <h3><i class="fa-solid fa-book"></i> Books</h3>
+          <p>Learn programming through beginner-friendly books.</p>
+          <a href="books.html" class="btn btn-primary">Explore</a>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100 text-center p-3 bg-light">
+          <h3><i class="fa-brands fa-youtube"></i> YouTube</h3>
+          <p>Watch tutorials from recommended coding channels.</p>
+          <a href="youtube.html" class="btn btn-primary">Watch</a>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100 text-center p-3 bg-light">
+          <h3><i class="fa-solid fa-thumbtack"></i> Roadmap</h3>
+          <p>Follow a clear learning path from beginner to developer.</p>
+          <a href="roadmap.html" class="btn btn-primary">View</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHY CHOOSE US ================= -->
+<section class="section-che section-padding mt-5">
+ <div class="container mt-5 mb-3 pt-2 text-center">
+  <h2 class="mt-5 mb-5">Why Choose Studee Coding?</h2>
+    <div class="row pt-2 pb-5">
+      <div class="col-md-3">
+        <div class="card">
+          <img src="./images/logo/Learing-Code.jpg" alt="" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-titel text-center">✔ Beginner Friendly
+            </h5>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card">
+          <img src="./images/logo/Learing-Youtube.jpg" alt="" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-titel text-center">✔ Step-by-step Roadmap
+            </h5>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card">
+          <img src="./images/logo/Learning3.jpg" alt="" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-titel text-center">✔ Free Resources
+            </h5>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card">
+          <img src="./images/logo/Practice-Code.jpg" alt="" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-titel text-center">✔ Practical Learning
+            </h5>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </section>
+
+  <!-- ================= CALL TO ACTION ================= -->
+<section class="section-padding text-center">
+  <div class="container mt-5 mb-5">
+    <h2 class="mb-3">Ready to Start Your Coding Journey?</h2>
+    <p class="ready-p mb-4">Begin learning today and build your future with code.</p>
+    <a href="roadmap.html" class="btn btn-primary">Get Started</a>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="bg-dark text-light pt-5">
+  <div class="container">
+    <div class="row">
+
+      <!-- Brand -->
+      <div class="col-md-4 mb-4">
+        <h5>Studee Coding</h5>
+        <p>
+          A beginner-friendly platform to learn coding step by step
+          using free and easy resources.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-md-4 mb-4">
+        <h5>Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a href="index.html" class="text-light text-decoration-none">Home</a></li>
+          <li><a href="books.html" class="text-light text-decoration-none">Books</a></li>
+          <li><a href="youtube.html" class="text-light text-decoration-none">YouTube</a></li>
+          <li><a href="roadmap.html" class="text-light text-decoration-none">Roadmap</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="col-md-4 mb-4">
+        <h5>Contact</h5>
+        <p>Email: studeecoding@gmail.com</p>
+        <p>GitHub: github.com/studeecoding</p>
+      </div>
+
+    </div>
+
+    <hr class="border-light">
+
+    <div class="text-center pb-3">
+      <small>© 2026 Studee Coding. All rights reserved.</small>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ================= FOOTER ================= -->
+<!-- <footer>
+  <p class="mb-0">© 2026 Studee Coding. All rights reserved.</p>
+</footer> -->
+
+
+  <!-- bootstrao link js -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Siemreap&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Link Booststrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+  <!-- icon link -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <!-- logo icon -->
+  <link rel="icon" type="image/icon" href="./images/logo/SDlogo.png">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+    }
+
+    .book-card {
+      transition: transform 0.3s ease;
+    }
+
+    .book-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .search-box {
+      position: relative;
+      max-width: 450px;
+      margin: auto;
+    }
+
+    .search-box i {
+      position: absolute;
+      top: 50%;
+      left: 15px;
+      transform: translateY(-50%);
+      color: #0d6efd;
+      font-size: 16px;
+    }
+
+    .search-box input {
+      padding-left: 45px;
+      border-radius: 30px;
+    }
+
+    .search-box input:focus {
+      box-shadow: 0 0 10px rgba(13, 110, 253, 0.3);
+      border-color: #0d6efd;
+    }
+
+    .btn-outline-dark {
+      background-color: #f5f5f5;
+      /* light gray bg */
+      border: 2px solid #908888;
+      color: #333;
+    }
+
+    .btn-outline-dark:hover {
+      background-color: #333;
+      color: #fff;
+    }
+    .category-btn {
+  margin: 5px;
+  min-width: 120px;
+}   
+  .btn-success{
+    background-color: whitesmoke;
+
+  }
+  .btn-outline-success {
+    background-color: whitesmoke;
+  }
+
+  </style>
+</head>
+
+<body style="background-color: #4ba1cf;">
+  <!-- ===== Start Menu ===== -->
+  <nav class="navbar navbar-expand-lg navbar-light fixed-top" style="background-color: #7cd1ff;">
+    <div class="container-fluid">
+      <!-- Logo + Brand -->
+
+      <a class="navbar-brand d-flex align-items-center " href="index.html">
+        <img src="images/logo/SDlog1.png" alt="Studee Coding Logo" height="90" class="rounded-circle">
+        <span
+          style="font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif; font-weight: bold; color: black; font-size: 25px;">
+          Studee Coding</span>
+      </a>
+
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
+        aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNavDropdown">
+        <ul class="navbar-nav ps-5 pt-2" style="font-size: 18px; text-transform: uppercase; font-weight: bold;">
+          <li class="nav-item px-3">
+            <a class="nav-link active" aria-current="page" href="./index.html">Home</a>
+          </li>
+          <li class="nav-item px-3">
+            <a class="nav-link" href="./books.html">Books</a>
+          </li>
+          <li class="nav-item px-3">
+            <a class="nav-link" href="./youtube.html">YouTube</a>
+          </li>
+          <li class="nav-item px-3">
+            <a class="nav-link" href="./roadmap.html">Roadmap</a>
+          </li>
+          <li class="nav-item px-3">
+            <a class="nav-link" href="./favorite.html">Favorite</a>
+          </li>
+          <li class="nav-item px-3">
+            <a class="nav-link" href="./about.html">About</a>
+          </li>
+
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <!-- ===== End Menu ===== -->
+
+
+
+  <!-- ===== SEARCH BAR ===== -->
+  <section class="py-5 mt-5">
+    <div class="container">
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" class="form-control" placeholder="Search book (HTML, CSS, JavaScript...)"
+          onkeyup="searchBooks()">
+      </div>
+    </div>
+  </section>
+
+  <section class="pb-3">
+  <div class="container text-center">
+    <button class="btn btn-success category-btn active" onclick="filterBooks('all', event)">
+      All
+    </button>
+    <button class="btn btn-outline-success category-btn" onclick="filterBooks('beginner', event )">
+      Beginner
+    </button>
+    <button class="btn btn-outline-success category-btn" onclick="filterBooks('intermediate', event)">
+      Intermediate
+    </button>
+    <button class="btn btn-outline-success category-btn" onclick="filterBooks('webdeveloper', event )">
+      Web Developer
+    </button>
+  </div>
+</section>
+
+
+  <!-- ===== BOOKS SECTION ===== -->
+  <!-- ===== Beginner  SECTION1 ===== -->
+  <section class="py-5" id="beginnerSection1">
+    <div class="container">
+      <!-- CAPTION -->
+      <h2 class="text-center mb-4">Beginner / Basic Books</h2>
+
+      <!-- BOOKS -->
+      <div class="row g-4 mt-5" id="bookList">
+
+        <!-- HTML Book -->
+        <div class="col-md-4 book-item"
+         data-level="beginner"
+         data-title="html tutorial">
+          <div class="card book-card h-100 text-center p-3 ">
+            <img src="./images/books/html-book.jpg" class="card-img-top mb-3" alt="CSS Tutorial Image">
+            <h4>HTML Tutorial</h4>
+            <p>Learn the structure of web pages using HTML.</p>
+            <button class="btn btn-outline-dark mt-3 mb-2" onclick="addToFavorite(
+            'HTML Tutorial',
+            'Learn the structure of web pages using HTML.',
+            './images/books/html-book.jpg',
+            'https://www.w3schools.com/html/')">
+              <i class="fa-solid fa-bookmark"></i> Add to Favorite
+            </button>
+
+            <a href="https://www.w3schools.com/html/" target="_blank" class="btn btn-primary">
+              Research on W3Schools
+            </a>
+          </div>
+        </div>
+
+        <!-- CSS Book --> 
+        <div class="col-md-4 book-item" 
+        data-level="beginner"
+         data-title="css tutorial">
+          <div class="card book-card h-100 text-center p-3">
+            <img src="./images/books/css-book.jpg" class="card-img-top mb-3" alt="CSS Tutorial Image">
+            <h4>CSS Tutorial</h4>
+            <p>Style and design your website using CSS.</p>
+            <button class="btn btn-outline-dark mt-3 mb-2" onclick="addToFavorite(
+            'CSS Tutorial',
+            'Style and design your website using CSS.',
+            './images/books/css-book.jpg',
+            'https://www.w3schools.com/css/')">
+              <i class="fa-solid fa-bookmark"></i> Add to Favorite
+            </button>
+            <a href="https://www.w3schools.com/css/" target="_blank" class="btn btn-primary">
+              Research on W3Schools
+            </a>
+          </div>
+        </div>
+
+        <!-- JavaScript Book -->
+        <div class="col-md-4 book-item"
+        data-level="beginner"
+         data-title="js tutorial">
+          <div class="card book-card h-100 text-center p-3">
+            <img src="./images/books/js-book.jpg" class="card-img-top mb-3" alt="CSS Tutorial Image">
+            <h4>JavaScript Tutorial</h4>
+            <p>Make your website interactive with JavaScript.</p>
+            <button class="btn btn-outline-dark mt-3 mb-2" onclick="addToFavorite(
+            'JavaScript Tutorial',
+            'Make your website interactive with JavaScript.',
+            './images/books/js-book.jpg',
+            'https://www.w3schools.com/js/')">
+              <i class="fa-solid fa-bookmark"></i> Add to Favorite
+            </button>
+            <a href="https://www.w3schools.com/js/" target="_blank" class="btn btn-primary">
+              Research on W3Schools
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Beginner SECTION2 ===== -->
+  <section class="pb-3" id="beginnerSection2">
+    <div class="container">
+      <div class="row g-4" id="bookList">
+        <!-- C Book -->
+        <div class="col-md-4 book-item" data-level="beginner"
+         data-title="c tutorial">
+          <div class="card book-card h-100 text-center p-3">
+            <img src="./images/books/c-book.jpg" class="card-img-top mb-3" alt="CSS Tutorial Image">
+            <h4>C Tutorial</h4>
+            <p>System programming, Operating system, Embedded systems.</p>
+            <button class="btn btn-outline-dark mt-3 mb-2" onclick="addToFavorite(
+            'C Tutorial',
+            'System programming, Operating system, Embedded systems.',
+            './images/books/c-book.jpg',
+            'https://www.w3schools.com/c/index.php')">
+              <i class="fa-solid fa-bookmark"></i> Add to Favorite
+            </button>
+            <a href="https://www.w3schools.com/c/index.php" target="_blank" class="btn btn-primary">
+              Research on W3Schools
+            </a>
+          </div>
+        </div>
+
+        <!-- C++ Book -->
+        <div class="col-md-4 book-item" data-level="beginner"
+         data-title="c++ tutorial">
+          <div class="card book-card h-100 text-center p-3">
+            <img src="./images/books/cpp1-book.jpg" class="card-img-top mb-3" alt="CSS Tutorial Image">
+            <h4>C++ Tutorial</h4>
+            <p>Game development, Desktop software, High-performance apps.</p>
+            <button class="btn btn-outline-dark mt-3 mb-2" onclick="addToFavorite(
+            'C++ Tutorial',
+            'Game development, Desktop software, High-performance apps.',
+            './images/books/cpp1-book.jpg',
+            'https://www.w3schools.com/cpp/default.asp')">
+              <i class="fa-solid fa-bookmark"></i> Add to Favorite
+            </button>
+            <a href="https://www.w3schools.com/cpp/default.asp" target="_blank" class="btn btn-primary">
+              Research on W3Schools
+            </a>
+          </div>
+        </div>
+
+        <!-- Python Book -->
+        <div class="col-md-4 book-item" data-level="beginner"
+         data-title="python tutorial">
+          <div class="card book-card h-100 text-center p-3">
+            <img src="./images/books/python-book.jpg" class="card-img-top mb-3" alt="CSS Tutorial Image">
+            <h4>Python Tutorial</h4>
+            <p>Programming general purpose, AI, Data Science, Automation</p>
+            <button class="btn btn-outline-dark mt-3 mb-2" onclick="addToFavorite(
+            'Python Tutorial',
+            'Programming general purpose, AI, Data Science, Automation',
+            './images/books/python-book.jpg',
+            'https://www.w3schools.com/python/default.asp')">
+              <i class="fa-solid fa-bookmark"></i> Add to Favorite
+            </button>
+            <a href="https://www.w3schools.com/python/default.asp" target="_blank" class="btn btn-primary">
+              Research on W3Schools
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Intermediate / Medium  SECTION1 ===== -->
+  <section class="py-5" id="intermediateSection">
+    <div class="container">
+      <!-- CAPTION -->
+      <h2 class="text-center mb-4">Intermediate / Medium Books</h2>
+
+      <!-- BOOKS -->
+      <div class="row g-4 mt-5" id="bookList">
+
+        <!-- Java Book -->
+        <div class="col-md-4 book-item"
+        data-level="intermediate"
+     data-title="java tutorial">
+          <div class="card book-card h-100 text-center p-3">
+            <img src="./images/books/java-book.jpg" class="card-img-top mb-3" alt="CSS Tutorial Image">
+            <h4>Java Tutorial</h4>
+            <p>Android apps, Enterprise software, Cross-platform apps.</p>
+            <button class="btn btn-outline-dark mt-3 mb-2" onclick="addToFavorite(
+            'Java Tutorial',
+            'Android apps, Enterprise software, Cross-platform apps.',
+            './images/books/java-book.jpg',
+            'https://www.w3schools.com/html/')">
+              <i class="fa-solid fa-bookmark"></i> Add to Favorite
+            </button>
+            <a href="https://www.w3schools.com/html/" target="_blank" class="btn btn-primary">
+              Research on W3Schools
+            </a>
+          </div>
+        </div>
+
+        <!-- PHP Book -->
+        <div class="col-md-4 book-item"
+        data-level="intermediate"
+     data-title="php tutorial">
+          <div class="card book-card h-100 text-center p-3">
+            <img src="./images/books/php-book.jpg" class="card-img-top mb-3" alt="CSS Tutorial Image">
+            <h4>PHP Tutorial</h4>
+            <p>Web backend development, CMS (WordPress, Drupal).</p>
+            <button class="btn btn-outline-dark mt-3 mb-2" onclick="addToFavorite(
+            'PHP Tutorial',
+            'Web backend development, CMS (WordPress, Drupal).',
+            './images/books/php-book.jpg',
+            'https://www.w3schools.com/css/')">
+              <i class="fa-solid fa-bookmark"></i> Add to Favorite
+            </button>
+            <a href="https://www.w3schools.com/css/" target="_blank" class="btn btn-primary">
+              Research on W3Schools
+            </a>
+          </div>
+        </div>
+
+        <!-- SQL Book -->
+        <div class="col-md-4 book-item"
+        data-level="intermediate"
+     data-title="sql tutorial">
+          <div class="card book-card h-100 text-center p-3">
+            <img src="./images/books/sql-book.jpg" class="card-img-top mb-3" alt="CSS Tutorial Image">
+            <h4>SQL Tutorial</h4>
+            <p>A language used to create, read, update, and delete data in databases.</p>
+            <button class="btn btn-outline-dark mt-3 mb-2" onclick="addToFavorite(
+            'SQL Tutorial',
+            'A language used to create, read, update, and delete data in databases.',
+            './images/books/sql-book.jpg',
+            'https://www.w3schools.com/js/')">
+              <i class="fa-solid fa-bookmark"></i> Add to Favorite
+            </button>
+            <a href="https://www.w3schools.com/js/" target="_blank" class="btn btn-primary">
+              Research on W3Schools
+            </a>
+          </div>
+        </div>
+
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Focus on who want to be web developer ===== -->
+  <!-- ===== Web developer SECTION1 ===== -->
+  <section class="py-5" id="webdeveloperSection1">
+    <div class="container">
+      <!-- CAPTION -->
+      <h2 class="text-center mb-4">Web Developer Learning</h2>
+      <p class="text-center mb-5" style="font-size: 25px;">Start from Basic Frontend Basics, Intermediate – Frontend &
+        Responsive Design, Backend Basics – Server & Databases, Advanced – Full Stack / Modern Web.</p>
+
+      <!-- BOOKS -->
+      <div class="row g-4 mt-5" id="bookList">
+
+        <!-- HTML Book -->
+        <div class="col-md-4 book-item" data-level="webdeveloper"
+         data-title="html tutorial">
+          <div class="card book-card h-100 text-center p-3">
+            <img src="./images/books/html-book.jpg" class="card-img-top mb-3" alt="CSS Tutorial Image">
+            <h4>HTML Tutorial</h4>
+            <p>Structure of web pages.</p>
+            <button class="btn btn-outline-dark mt-3 mb-2" onclick="addToFavorite(
+            'HTML Tutorial',
+            'Structure of web pages.',
+            './images/books/html-book.jpg',
+            'https://www.w3schools.com/html/default.asp')">
+              <i class="fa-solid fa-bookmark"></i> Add to Favorite
+            </button>
+            <a href="https://www.w3schools.com/html/default.asp" target="_blank" class="btn btn-primary">
+              Research on W3Schools
+            </a>
+          </div>
+        </div>
+
+        <!-- CSS Book -->
+        <div class="col-md-4 book-item" data-level="webdeveloper"
+         data-title="css tutorial">
+          <div class="card book-card h-100 text-center p-3">
+            <img src="./images/books/css-book.jpg" class="card-img-top mb-3" alt="CSS Tutorial Image">
+            <h4>CSS Tutorial</h4>
+            <p>Styling (colors, layout, fonts).</p>
+            <button class="btn btn-outline-dark mt-3 mb-2" onclick="addToFavorite(
+            'CSS Tutorial',
+            'Styling (colors, layout, fonts).',
+            './images/books/css-book.jpg',
+            'https://www.w3schools.com/css/')">
+              <i class="fa-solid fa-bookmark"></i> Add to Favorite
+            </button>
+            <a href="https://www.w3schools.com/css/" target="_blank" class="btn btn-primary">
+              Research on W3Schools
+            </a>
+          </div>
+        </div>
+
+        <!-- JavaScript Book -->
+        <div class="col-md-4 book-item" data-level="webdeveloper"
+         data-title="js tutorial">
+          <div class="card book-card h-100 text-center p-3">
+            <img src="./images/books/js-book.jpg" class="card-img-top mb-3" alt="CSS Tutorial Image">
+            <h4>JavaScript Tutorial</h4>
+            <p>Add interactivity (buttons, sliders, forms).</p>
+            <button class="btn btn-outline-dark mt-3 mb-2" onclick="addToFavorite(
+            'JavaScript Tutorial',
+            'Add interactivity (buttons, sliders, forms).',
+            './images/books/js-book.jpg',
+            'https://www.w3schools.com/js/')">
+              <i class="fa-solid fa-bookmark"></i> Add to Favorite
+            </button>
+            <a href="https://www.w3schools.com/js/" target="_blank" class="btn btn-primary">
+              Research on W3Schools
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Web developer SECTION2 ===== -->
+  <section class="pb-5" id="webdeveloperSection2">
+    <div class="container">
+      <div class="row g-4" id="bookList" data-level="webdeveloper"
+         data-title="c tutorial">
+
+        <!-- C Book -->
+        <div class="col-md-4 book-item">
+          <div class="card book-card h-100 text-center p-3">
+            <img src="./images/books/bstrop-book.jpg" class="card-img-top mb-3" alt="CSS Tutorial Image">
+            <h4>Bootstrap Tutorial</h4>
+            <p>Responsive design framework.</p>
+            <button class="btn btn-outline-dark mt-3 mb-2" onclick="addToFavorite(
+            'Bootstrap Tutorial',
+            'Responsive design framework.',
+            './images/books/bstrop-book.jpg',
+            'https://www.w3schools.com/bootstrap/bootstrap_ver.asp')">
+              <i class="fa-solid fa-bookmark"></i> Add to Favorite
+            </button>
+            <a href="https://www.w3schools.com/bootstrap/bootstrap_ver.asp" target="_blank" class="btn btn-primary">
+              Research on W3Schools
+            </a>
+          </div>
+        </div>
+
+        <!-- jQuery Book -->
+        <div class="col-md-4 book-item" data-level="webdeveloper"
+         data-title="jQuery tutorial">
+          <div class="card book-card h-100 text-center p-3">
+            <img src="./images/books/jq-book.jpg" class="card-img-top mb-3" alt="CSS Tutorial Image">
+            <h4>jQuery Tutorial</h4>
+            <p>Simplify JS for effects & DOM manipulation.</p>
+            <button class="btn btn-outline-dark mt-3 mb-2" onclick="addToFavorite(
+            'jQuery Tutorial',
+            'Learn the structure of web pages using HTML.',
+            './images/books/jq-book.jpg',
+            'https://www.w3schools.com/jquery/default.asp')">
+              <i class="fa-solid fa-bookmark"></i> Add to Favorite
+            </button>
+            <a href="https://www.w3schools.com/jquery/default.asp" target="_blank" class="btn btn-primary">
+              Research on W3Schools
+            </a>
+          </div>
+        </div>
+
+        <!-- Sass / CSS Advanced Book -->
+        <div class="col-md-4 book-item" data-level="webdeveloper"
+         data-title="sass / css tutorial">
+          <div class="card book-card h-100 text-center p-3">
+            <img src="./images/books/sass-book.jpg" class="card-img-top mb-3" alt="CSS Tutorial Image">
+            <h4>Sass / CSS Advanced Tutorial</h4>
+            <p>Modern styling techniques.</p>
+            <button class="btn btn-outline-dark mt-3 mb-2" onclick="addToFavorite(
+            'Sass / CSS Advanced Tutorial',
+            'Modern styling techniques.',
+            './images/books/sass-book.jpg',
+            'https://www.w3schools.com/python/default.asp')">
+              <i class="fa-solid fa-bookmark"></i> Add to Favorite
+            </button>
+            <a href="https://www.w3schools.com/python/default.asp" target="_blank" class="btn btn-primary">
+              Research on W3Schools
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Web developer SECTION3 ===== -->
+  <section class="pb-5" id="webdeveloperSection3">
+    <div class="container">
+      <div class="row g-4" id="bookList">
+
+        <!-- PHP Book -->
+        <div class="col-md-4 book-item" data-level="webdeveloper"
+         data-title="php tutorial">
+          <div class="card book-card h-100 text-center p-3">
+            <img src="./images/books/php-book.jpg" class="card-img-top mb-3" alt="CSS Tutorial Image">
+            <h4>PHP Tutorial</h4>
+            <p>A server-side scripting language used to build dynamic web pages.</p>
+            <button class="btn btn-outline-dark mt-3 mb-2" onclick="addToFavorite(
+            'PHP Tutorial',
+            'A server-side scripting language used to build dynamic web pages.',
+            './images/books/php-book.jpg',
+            'https://www.w3schools.com/php/default.asp')">
+              <i class="fa-solid fa-bookmark"></i> Add to Favorite
+            </button>
+            <a href="https://www.w3schools.com/php/default.asp" target="_blank" class="btn btn-primary">
+              Research on W3Schools
+            </a>
+          </div>
+        </div>
+
+        <!-- SQL Book -->
+        <div class="col-md-4 book-item" data-level="webdeveloper"
+         data-title="sql tutorial">
+          <div class="card book-card h-100 text-center p-3">
+            <img src="./images/books/sql-book.jpg" class="card-img-top mb-3" alt="CSS Tutorial Image">
+            <h4>SQL Tutorial</h4>
+            <p>A language used to create, read, update, and delete data in databases.</p>
+            <button class="btn btn-outline-dark mt-3 mb-2" onclick="addToFavorite(
+            'SQL Tutorial',
+            'A language used to create, read, update, and delete data in databases.',
+            './images/books/sql-book.jpg',
+            'https://www.w3schools.com/sql/default.asp')">
+              <i class="fa-solid fa-bookmark"></i> Add to Favorite
+            </button>
+            <a href="https://www.w3schools.com/sql/default.asp" target="_blank" class="btn btn-primary">
+              Research on W3Schools
+            </a>
+          </div>
+        </div>
+
+        <!-- Node.js Book -->
+        <div class="col-md-4 book-item" data-level="webdeveloper"
+         data-title="node-js tutorial">
+          <div class="card book-card h-100 text-center p-3">
+            <img src="./images/books/node-js.jpg" class="card-img-top mb-3" alt="CSS Tutorial Image">
+            <h4>Node.js Tutorial</h4>
+            <p>JS backend programming (optional, modern alternative).</p>
+            <button class="btn btn-outline-dark mt-3 mb-2" onclick="addToFavorite(
+            'Node.js Tutorial',
+            'JS backend programming (optional, modern alternative).',
+            './images/books/node-js.jpg',
+            'https://www.w3schools.com/nodejs/default.asp')">
+              <i class="fa-solid fa-bookmark"></i> Add to Favorite
+            </button>
+            <a href="https://www.w3schools.com/nodejs/default.asp" target="_blank" class="btn btn-primary">
+              Research on W3Schools
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Web developer SECTION4 ===== -->
+  <section class="pb-5" id="webdeveloperSection4">
+    <div class="container">
+      <div class="row g-4" id="bookList">
+
+        <!-- React.js Book -->
+        <div class="col-md-4 book-item" data-level="webdeveloper"
+         data-title="react.js tutorial">
+          <div class="card book-card h-100 text-center p-3">
+            <img src="./images/books/react-book.jpg" class="card-img-top mb-3" alt="CSS Tutorial Image">
+            <h4>React.js Tutorial</h4>
+            <p>Build modern interactive frontends.</p>
+            <button class="btn btn-outline-dark mt-3 mb-2" onclick="addToFavorite(
+            'React.js Tutorial',
+            'Build modern interactive frontends.',
+            './images/books/react-book.jpg',
+            'https://www.w3schools.com/react/')">
+              <i class="fa-solid fa-bookmark"></i> Add to Favorite
+            </button>
+            <a href="https://www.w3schools.com/react/" target="_blank" class="btn btn-primary">
+              Research on W3Schools
+            </a>
+          </div>
+        </div>
+
+        <!-- Angular Book -->
+        <div class="col-md-4 book-item" data-level="webdeveloper"
+         data-title="angular tutorial">
+          <div class="card book-card h-100 text-center p-3">
+            <img src="./images/books/angular-book.jpg" class="card-img-top mb-3" alt="CSS Tutorial Image">
+            <h4>Angular Tutorial</h4>
+            <p>Framework for large frontend apps (optional).</p>
+            <button class="btn btn-outline-dark mt-3 mb-2" onclick="addToFavorite(
+            'Angular Tutorial',
+            'Framework for large frontend apps (optional).',
+            './images/books/angular-book.jpg',
+            'https://www.w3schools.com/angular/')">
+              <i class="fa-solid fa-bookmark"></i> Add to Favorite
+            </button>
+            <a href="https://www.w3schools.com/angular/" target="_blank" class="btn btn-primary">
+              Research on W3Schools
+            </a>
+          </div>
+        </div>
+
+        <!-- TypeScript Book -->
+        <div class="col-md-4 book-item" data-level="webdeveloper"
+         data-title="typeScript tutorial">
+          <div class="card book-card h-100 text-center p-3">
+            <img src="./images/books/typs-book.jpg" class="card-img-top mb-3" alt="CSS Tutorial Image">
+            <h4>TypeScript Tutorial</h4>
+            <p>Safer JavaScript for big projects.</p>
+            <button class="btn btn-outline-dark mt-3 mb-2" onclick="addToFavorite(
+            'TypeScript Tutorial',
+            'Safer JavaScript for big projects.',
+            './images/books/typs-book.jpg',
+            'https://www.w3schools.com/typescript/')">
+              <i class="fa-solid fa-bookmark"></i> Add to Favorite
+            </button>
+            <a href="https://www.w3schools.com/typescript/" target="_blank" class="btn btn-primary">
+              Research on W3Schools
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-dark text-light pt-5">
+    <div class="container">
+      <div class="row">
+
+        <!-- Brand -->
+        <div class="col-md-4 mb-4">
+          <h5>Studee Coding</h5>
+          <p>
+            A beginner-friendly platform to learn coding step by step
+            using free and easy resources.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="col-md-4 mb-4">
+          <h5>Quick Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="index.html" class="text-light text-decoration-none">Home</a></li>
+            <li><a href="books.html" class="text-light text-decoration-none">Books</a></li>
+            <li><a href="youtube.html" class="text-light text-decoration-none">YouTube</a></li>
+            <li><a href="roadmap.html" class="text-light text-decoration-none">Roadmap</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="col-md-4 mb-4">
+          <h5>Contact</h5>
+          <p>Email: studeecoding@gmail.com</p>
+          <p>GitHub: github.com/studeecoding</p>
+        </div>
+
+      </div>
+
+      <hr class="border-light">
+
+      <div class="text-center pb-3">
+        <small>© 2026 Studee Coding. All rights reserved.</small>
+      </div>
+    </div>
+  </footer>
+
+  <!-- bootstrao link js -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="main.js"></script>
+
+</body>
+
+</html>
